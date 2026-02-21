@@ -187,31 +187,31 @@ export function updateAgents(agents, biomes, dt, t, width, height, logger, repro
 
     const { cell, def } = biomeAt(biomes, agent.x, agent.y);
     const affinity = affinityFor(agent, cell.type);
-    const take = Math.min(cell.energy, 0.02 * (0.5 + affinity));
+    const take = Math.min(cell.energy, 0.03 * (0.4 + affinity));
     cell.energy -= take;
     agent.hunger = Math.max(0, agent.hunger - take * 1.6);
-    agent.energy = clamp(agent.energy + take * def.richness, 0, 1.2);
+    agent.energy = clamp(agent.energy + take * def.richness * (0.9 + affinity * 0.4), 0, 1.2);
     if (logger && take > 0.012 && Math.random() < 0.12) {
       logger.push("feed", `${cell.type}:${agent.role.name}`);
     }
 
     let bestScore = -Infinity;
     let best = null;
-    for (let s = 0; s < 3; s++) {
+    for (let s = 0; s < 5; s++) {
       const angle = rand(0, Math.PI * 2);
       const radius = rand(30, config.biomeScanRadius);
       const sx = agent.x + Math.cos(angle) * radius;
       const sy = agent.y + Math.sin(angle) * radius;
       const sample = biomeAt(biomes, sx, sy);
       const aff = affinityFor(agent, sample.cell.type);
-      const score = aff * 0.7 + sample.cell.energy * 0.6;
+      const score = aff * 0.9 + sample.cell.energy * 0.8;
       if (score > bestScore) {
         bestScore = score;
         best = { x: sx, y: sy };
       }
     }
     if (best) {
-      const drift = steerTowards(agent, best.x, best.y, 0.04 * (0.4 + affinity));
+      const drift = steerTowards(agent, best.x, best.y, 0.08 * (0.5 + affinity));
       ax += drift.x;
       ay += drift.y;
     }
@@ -250,8 +250,8 @@ export function updateAgents(agents, biomes, dt, t, width, height, logger, repro
 
     agent.phase += 0.015 + agent.role.curiosity * 0.01;
     agent.hunger = Math.min(1, agent.hunger + 0.002 * (1.2 - agent.stamina));
-    const movePenalty = def.moveCost * (1.1 - affinity * 0.6);
-    agent.energy = clamp(agent.energy - 0.0015 * (1.1 - agent.stamina) * movePenalty, 0, 1.2);
+    const movePenalty = def.moveCost * (1.2 - affinity * 0.7);
+    agent.energy = clamp(agent.energy - 0.0018 * (1.1 - agent.stamina) * movePenalty, 0, 1.2);
     adaptGenome(agent, cell.type, dt);
 
     agent.burstCooldown -= dt * 1.4;

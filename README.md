@@ -14,6 +14,7 @@ Bu proje, yeşil bir ekosistem üzerinde kendi içgüdülerine göre hareket ede
 - **Saldırı yoktur.** Dotlar birbirlerine zarar vermez; yalnızca çekim/itme kuvvetleriyle etkileşirler.
 - Ortam üç biyoma ayrılır: **su**, **ot**, **kurak**. Her biyomun enerji yenilenmesi ve hareket maliyeti farklıdır.
 - Ajanlar bulundukları biyomdan enerji toplar; uygun biyomda kalmak enerji avantajı sağlar.
+- Biyom taraması ve yönelimi güçlendirildi; ajanlar artık uygun biyoma daha kararlı yönelir.
 - Arka plandaki akış alanı (flow field), ajanların hareketini yumuşatır ve düz çizgiler yerine organik eğriler üretir.
 - Dönemsel **sinyal alanı** oluşur; meraklı ajanlar bu alana yönelerek sürüde yeni hareket desenleri oluşturur.
 - **Mevsim ve rüzgar** çevresel etki olarak devrededir; biyom enerji yenilenmesini ve yönelimi değiştirir.
@@ -49,8 +50,16 @@ Bu proje, yeşil bir ekosistem üzerinde kendi içgüdülerine göre hareket ede
 ## Kısa Log Çıkarmak (Debug)
 
 - `js/config.js` içinde `debugLogging: true` yap.
+- Dosyaya yazmak için `debugFileLogging: true` yap.
+- Log sunucusunu başlat: `npm start` (varsayılan port `5050`).
 - Konsolda her birkaç saniyede tek satırlık özet çıkar:
   - `SIM pop=... E=... H=... S=... Bio(w/g/a)=... Repro=... B=... Season=... Wind=...`
+- Dosyaya yazılan loglar `logs/` klasörüne düşer ve GitHub’a gitmez (`.gitignore` ile hariç).
+
+## NPM Paketleri
+
+- Bu projede AI için özel bir NPM paketi gerekmiyor.
+- Log sunucusu için `express` kullanılır.
 
 ## Veriler Ne İşe Yarar?
 

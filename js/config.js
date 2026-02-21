@@ -17,13 +17,15 @@ export const config = {
   maxBirthsPerWindow: 14,
   socialAttract: 0.12,
   socialRepel: 0.08,
-  windInfluence: 0.08,
-  biomeScanRadius: 90,
-  chaseStrength: 0.18,
-  fleeStrength: 0.22,
-  clusterStrength: 0.1,
-  debugLogging: false,
+  windInfluence: 0.1,
+  biomeScanRadius: 140,
+  chaseStrength: 0.24,
+  fleeStrength: 0.28,
+  clusterStrength: 0.14,
+  debugLogging: true,
   debugLogIntervalMs: 2000,
+  debugFileLogging: true,
+  logEndpoint: "http://localhost:5050/log",
 };
 
 export const roles = [
