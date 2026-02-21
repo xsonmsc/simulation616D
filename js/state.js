@@ -1,0 +1,30 @@
+export const state = {
+  agents: [],
+  biomes: null,
+  trails: [],
+  paused: false,
+  lastFrame: performance.now(),
+  t: 0,
+  statsSnapshot: null,
+  statsTimer: 0,
+  logTimer: 0,
+  logger: null,
+  repro: {
+    active: false,
+    birthsThisWindow: 0,
+    lastPhase: false,
+  },
+  beacon: {
+    active: false,
+    x: 0,
+    y: 0,
+    ttl: 0,
+  },
+  environment: {
+    season: 0,
+    windAngle: 0,
+    windStrength: 0,
+    windX: 0,
+    windY: 0,
+  },
+};

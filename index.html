@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simülasyon AI - Yeşil Zemin</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ui">
+      <div class="title">Simbiyotik Sürü Simülasyonu</div>
+      <div class="subtitle">Yeşil zemin üstünde adaptif ajanlar</div>
+      <div class="controls">
+        <label class="control">
+          Ajan sayısı
+          <input id="agentCount" type="range" min="50" max="600" value="220" />
+          <span id="agentCountValue">220</span>
+        </label>
+        <label class="control">
+          Görüş menzili
+          <input id="vision" type="range" min="20" max="180" value="90" />
+          <span id="visionValue">90</span>
+        </label>
+        <label class="control">
+          Hız limiti
+          <input id="speed" type="range" min="0.6" max="3.2" value="2.0" step="0.1" />
+          <span id="speedValue">2.0</span>
+        </label>
+        <div class="button-row">
+          <button id="toggle">Duraklat</button>
+          <button id="reset">Sıfırla</button>
+          <button id="statsToggle">İstatistikler</button>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="sim"></canvas>
+
+    <div id="statsPanel" class="stats-panel" aria-hidden="true">
+      <div class="stats-header">
+        <div class="stats-title">Canlı İstatistikler</div>
+        <button id="statsClose" class="ghost">Kapat</button>
+      </div>
+      <div id="statsContent" class="stats-content">Veri hazırlanıyor...</div>
+    </div>
+
+    <div class="legend">
+      <div><span class="dot dot-blue"></span> Araştırmacılar (meraklı)</div>
+      <div><span class="dot dot-amber"></span> Toplayıcılar (dengeli)</div>
+      <div><span class="dot dot-red"></span> Çekinceli ajanlar</div>
+      <div><span class="dot dot-water"></span> Su biyomu</div>
+      <div><span class="dot dot-grass"></span> Ot biyomu</div>
+      <div><span class="dot dot-arid"></span> Kurak biyom</div>
+      <div><span class="dot dot-beacon"></span> Sinyal alanı</div>
+      <div class="line-legend"><span class="line"></span> Akış çizgileri</div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+export const config = {
+  agentCount: 240,
+  vision: 100,
+  speed: 2.1,
+  alignment: 0.32,
+  cohesion: 0.22,
+  separation: 0.92,
+  jitter: 0.42,
+  maxForce: 0.045,
+  seedClusters: 4,
+  trailStrength: 0.15,
+  mutationRate: 0.08,
+  offspringEnergyCost: 0.35,
+  maxPopulation: 420,
+  reproCycleMs: 16000,
+  reproWindowMs: 3500,
+  maxBirthsPerWindow: 14,
+  socialAttract: 0.12,
+  socialRepel: 0.08,
+  windInfluence: 0.08,
+  biomeScanRadius: 90,
+  chaseStrength: 0.18,
+  fleeStrength: 0.22,
+  clusterStrength: 0.1,
+  debugLogging: false,
+  debugLogIntervalMs: 2000,
+};
+
+export const roles = [
+  { name: "blue", color: "#6bb7ff", curiosity: 1.0 },
+  { name: "amber", color: "#f0b429", curiosity: 0.7 },
+  { name: "red", color: "#f05a5a", curiosity: 0.4 },
+];
